@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形状分支对照</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a single reading column (72ch) with full-bleed-ish figure rows; quiet lab-notebook treatment, blue/orange series colours */
+:root{--bg:#f7f7f4;--surface:#fcfcfb;--fg:#15171a;--fg2:#5b5f66;--grid:#e3e4e0;--line:#d6d8d3;--accent:#1c5cab;--accent-soft:#e6eef9;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--good:#0ca30c;--bad:#d03b3b;
+  --font-body:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--font-ui:"Noto Sans SC",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151614;--surface:#1a1a19;--fg:#f2f2ee;--fg2:#b9bbb3;--grid:#2c2d2a;--line:#363733;--accent:#6da7ec;--accent-soft:#1e2a3a;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151614;--surface:#1a1a19;--fg:#f2f2ee;--fg2:#b9bbb3;--grid:#2c2d2a;--line:#363733;--accent:#6da7ec;--accent-soft:#1e2a3a;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.65;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 64px;padding-inline:20px}
+header h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance;font-weight:700}
+header .sub{color:var(--fg2);margin:0 0 4px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);margin:0 0 8px}
+h2{font-size:21px;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{max-width:72ch} ul{padding-left:1.2em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.tile .l{font-size:12.5px;color:var(--fg2)} .tile .v{font-size:26px;font-weight:600;line-height:1.15;margin-top:2px} .tile .d{font-size:12.5px;color:var(--fg2);margin-top:4px}
+.v.bad{color:var(--bad)} .v.good{color:var(--good)}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+figure.wide{grid-column:1/-1}
+figcaption{font-size:13px;color:var(--fg2);margin-top:8px;max-width:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--fg2);margin:4px 0 0} .legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--k)}
+.legend .dash::before{height:0;border-top:2px dashed var(--fg2);background:none}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:13.5px;min-width:520px;background:var(--surface)} th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--fg2);font-size:12.5px;background:var(--bg)} td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-mono);font-size:12.5px}
+td.pos{color:var(--good);font-weight:600} td.neg{color:var(--bad);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:72ch}
+.callout p{margin:0 0 6px} .callout p:last-child{margin:0}
+img{max-width:100%;height:auto;border-radius:4px;display:block}
+.status{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:6px}
+
+.case{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;min-width:0}
+.casehead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px} .meta{color:var(--fg2);font-size:13px} .meta .pos{color:var(--good);font-weight:600} .meta .neg{color:var(--bad);font-weight:600}
+.canvaswrap{position:relative;width:100%;aspect-ratio:3/1.15;background:var(--bg);border-radius:6px;overflow:hidden;max-width:100%}
+.canvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.canvaswrap .poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;width:auto;object-fit:contain;opacity:.9}
+.canvaswrap .loadmsg{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--fg2);background:var(--surface);padding:2px 8px;border-radius:999px}
+.vlabels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12.5px;color:var(--fg2);margin-top:6px}
+.ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--fg2);margin-top:8px} .ctrl label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.ctrl button{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;cursor:pointer} .ctrl button:focus-visible,.ctrl input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+p.small{font-size:13px;color:var(--fg2)}
+.texpanel{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.texlbl{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--fg2);margin-bottom:8px}
+.texlbl button{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;cursor:pointer}
+.texpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
+.texpair.big{max-width:none}
+.texpair figure{margin:0;padding:0;border:0;background:none;min-width:0}
+.texpair img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#8a8a86;border:1px solid var(--line);border-radius:4px;display:block}
+.texpair figcaption{font-size:12px;color:var(--fg2);margin-top:4px;text-align:center}
+
+@media (max-width:640px){.canvaswrap{aspect-ratio:3/1.6}}
+.sitenav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);margin:0 0 18px;padding:8px 0;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sitenav a{color:var(--accent);text-decoration:none;padding:3px 8px;border-radius:6px;border:1px solid transparent;white-space:nowrap} .sitenav a:hover{border-color:var(--line);background:var(--surface)}
+.sitenav .home{font-weight:600;border-color:var(--line)} .sitenav .cur{font-weight:700;color:var(--fg);background:var(--accent-soft);border-color:var(--line)} .sitenav .lbl,.sitenav .arr{color:var(--fg2)}
+.sitenav .pn{margin-left:auto;display:flex;gap:6px} .sitenav .pn a{border-color:var(--line)}
+footer{margin-top:48px;color:var(--fg2);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:640px){header h1{font-size:24px} h2{font-size:19px}}
+</style><style>.legend span::before{background:var(--c,var(--fg2))} [hidden]{display:none!important}</style>
+<style>.case .canvaswrap{aspect-ratio:5/1.4} @media (max-width:700px){.case .canvaswrap{aspect-ratio:5/2.4}}
+.vlabels span{font-size:12px} .texpair figcaption{font-size:12px}
+details.more{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px} details.more summary{cursor:pointer;font-weight:500;color:var(--accent)}
+.sheet{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px} .sheet img{width:100%;height:auto;display:block;border:1px solid var(--line)}</style>
+<style>.sitenav .secrow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding-top:6px;margin-top:2px;border-top:1px dashed var(--line);font-size:12.5px}
+.sitenav .secrow .lbl{margin-right:2px}.sitenav .secrow a{padding:2px 7px;border-color:var(--line);color:var(--fg2)}.sitenav .secrow a.sub{border-style:dashed;font-size:12px}
+.sitenav .secrow a.on{color:var(--fg);background:var(--accent-soft);font-weight:600}h2,h3{scroll-margin-top:110px}</style></head><body><div class="wrap">
+<header>
+<nav class="sitenav"><a class="home" href="https://github.com/CaesarrWANG/tritexture#readme">⌂ 仓库主页 · 总索引</a><a class="home" href="overview.html">✦ 项目总览</a><span class="lbl">按阅读顺序：</span><a href="index.html">1 · Round P 基线</a><span class="arr">›</span><a href="roundq.html">2 · Round Q 续：表 latent</a><span class="arr">›</span><a href="oldmodel.html">3 · 旧模型采样密度</a><span class="arr">›</span><a href="vae.html">4 · 纹理 VAE 汇报</a><span class="arr">›</span><a href="ftpbr.html">5 · 微调对照与 PBR VAE</a><span class="arr">›</span><a href="dit.html">6 · 纹理 DiT</a><span class="arr">›</span><a href="prog.html">7 · 渐进分辨率 VAE</a><span class="arr">›</span><span class="cur">8 · 形状分支对照</span><span class="pn"><a href="prog.html" title="7 · 渐进分辨率 VAE">← 上一篇</a></span><span class="secrow"><span class="lbl">本页跳转：</span><a href="#s1" class="top" title="1. 设置">1 设置</a><a href="#s2" class="top" title="2. 结果">2 结果</a><a href="#s3" class="top" title="3. 交互式 3D：四组在展示案例上">3 交互式 3D</a><a href="#s4" class="top" title="4. 整体渲染并排">4 整体渲染并排</a><a href="#s5" class="top" title="5. 结论">5 结论</a></span></nav>
+<p class="eyebrow">TriTex · PBR 纹理 VAE · 小规模对照 · 2026-11-13 至 11-15</p>
+<h1>形状分支：给纹理 VAE 加 shape token 有没有用</h1>
+<p class="sub">想法：如果模型另有一路只看几何的"形状 token"，纹理 latent 就只需记"给定形状后的纹理"，可以更省、更准。做法：在同一个 VAE 上试三种接法（NaTex 式、解码端融合、Lafite 式共享编码器），和不加形状分支的对照组同配方训练 1 万步。结论：三种接法都没有超过对照组，纹理 latent 也没有因此变省。</p>
+</header>
+<h2 id="s1">1. 设置</h2>
+<p>四组配方相同：C5VAE（约 248M 参数，8192 个 64 维 latent，5 通道 albedo + metallic + roughness），KL 1e-4（8k 步预热），学习率恒定 3e-4，在线大面切分 1/16384，训练集为 ≤8192 面的 Objaverse 子集，4 卡、每步 16 个 mesh、1 万步。形状分支的输入是把所有面刷成同一种颜色后的模型（albedo 0.5 灰、metallic 0、roughness 0.5），因此它只看得到几何。注入层零初始化，训练开始时四组输出完全相同。</p>
+<div class="tablewrap"><table><tr><th>组</th><th>做法</th><th class=n>额外参数</th><th class=n>秒/步</th></tr><tr><td><strong>base</strong></td><td>对照：原模型，无形状分支</td><td class=n>—</td><td class=n>4.8</td></tr><tr><td><strong>query（NaTex 式）</strong></td><td>独立形状分支，形状 token 加到纹理编码器的 latent query 上</td><td class=n>+64.7M</td><td class=n>6.5</td></tr><tr><td><strong>fuse</strong></td><td>独立形状分支，形状 token 加到解码器的 latent 输入上</td><td class=n>+64.7M</td><td class=n>6.5</td></tr><tr><td><strong>share（Lafite 式）</strong></td><td>不建独立分支：纹理编码器在刷成纯色的模型上再跑一遍得到形状 token，加到解码器输入上</td><td class=n>+1.0M</td><td class=n>6.5</td></tr></table></div>
+<h2 id="s2">2. 结果</h2>
+<p>验证集：≤8192 面子集里的 32 个 held-out mesh，推理与训练一致（切分 1/16384）。</p>
+<div class="tablewrap"><table><tr><th>组</th><th class=n>面积 PSNR 5 通道</th><th class=n>比 base</th><th class=n>albedo</th><th class=n>metallic</th><th class=n>roughness</th><th class=n>中位数</th><th class=n>胜过 base 的 mesh</th><th class=n>去掉形状 token</th><th class=n>KL 总量</th><th class=n>R²(纹理 latent | 几何)</th></tr><tr><td><strong>base</strong></td><td class=n>25.57</td><td class=n>—</td><td class=n>25.39</td><td class=n>25.88</td><td class=n>25.81</td><td class=n>26.69</td><td class=n>—</td><td class=n>—</td><td class=n>93</td><td class=n>0.54</td></tr><tr><td><strong>query（NaTex 式）</strong></td><td class=n>24.93</td><td class=n neg>-0.64</td><td class=n>24.43</td><td class=n>25.90</td><td class=n>25.74</td><td class=n>25.60</td><td class=n>5 / 32</td><td class=n>+0.2</td><td class=n>99</td><td class=n>0.53</td></tr><tr><td><strong>fuse</strong></td><td class=n>25.43</td><td class=n neg>-0.14</td><td class=n>24.80</td><td class=n>26.29</td><td class=n>26.90</td><td class=n>26.35</td><td class=n>8 / 32</td><td class=n neg>-7.0</td><td class=n>109</td><td class=n>0.54</td></tr><tr><td><strong>share（Lafite 式）</strong></td><td class=n>25.14</td><td class=n neg>-0.43</td><td class=n>24.36</td><td class=n>26.58</td><td class=n>26.78</td><td class=n>26.16</td><td class=n>7 / 32</td><td class=n neg>-8.8</td><td class=n>100</td><td class=n>0.62</td></tr><tr><td>每面平均色（上限参照）</td><td class=n>29.37</td><td class=n></td><td class=n>28.80</td><td class=n>31.11</td><td class=n>29.79</td><td class=n>30.97</td><td class=n></td><td class=n></td><td class=n></td><td class=n></td></tr></table></div>
+<p class="small">面积 PSNR 用逐通道口径重算（训练器自带的 5 通道总 PSNR 会偏低 2.22 dB，这里不用）。"去掉形状 token" = 同一模型解码时把形状 token 置零，看解码器有多依赖它。R²(纹理 latent | 几何) = 用同一 mesh 刷灰后的 latent 线性预测纹理 latent 的方差解释比例：若形状分支真的分担了几何信息，纹理 latent 里的几何成分应该下降。每面平均色是一个很强的上限参照（每个面用真值的平均色），1 万步的小模型都还远低于它。</p>
+<div class="figrow"><figure><svg viewBox="0 0 680 300" width="100%" role="img" aria-label="验证集 albedo 面积 PSNR（dB），32 个 ≤8192 面 val mesh" style="max-width:680px;font-family:var(--font-ui);font-size:11px">
+<text x="44" y="16" fill="var(--fg)" font-weight="600" font-size="12.5">验证集 albedo 面积 PSNR（dB），32 个 ≤8192 面 val mesh</text>
+<line x1="44" x2="666" y1="219.8" y2="219.8" stroke="var(--grid)"/>
+<text x="38" y="223.3" text-anchor="end" fill="var(--fg2)" style="font-variant-numeric:tabular-nums">22</text>
+<line x1="44" x2="666" y1="168.7" y2="168.7" stroke="var(--grid)"/>
+<text x="38" y="172.2" text-anchor="end" fill="var(--fg2)" style="font-variant-numeric:tabular-nums">23</text>
+<line x1="44" x2="666" y1="117.5" y2="117.5" stroke="var(--grid)"/>
+<text x="38" y="121.0" text-anchor="end" fill="var(--fg2)" style="font-variant-numeric:tabular-nums">24</text>
+<line x1="44" x2="666" y1="66.4" y2="66.4" stroke="var(--grid)"/>
+<text x="38" y="69.9" text-anchor="end" fill="var(--fg2)" style="font-variant-numeric:tabular-nums">25</text>
+<text x="44.0" y="282" text-anchor="middle" fill="var(--fg2)">2.5k</text>
+<text x="251.3" y="282" text-anchor="middle" fill="var(--fg2)">5k</text>
+<text x="458.7" y="282" text-anchor="middle" fill="var(--fg2)">7.5k</text>
+<text x="666.0" y="282" text-anchor="middle" fill="var(--fg2)">10k</text>
+<text x="355" y="296" text-anchor="middle" fill="var(--fg2)">step</text>
+<text transform="translate(11,148) rotate(-90)" text-anchor="middle" fill="var(--fg2)">dB</text>
+<polyline points="44.0,240.0 251.3,106.6 458.7,117.0 666.0,46.3" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44.0" cy="240.0" r="3" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5"><title>base · 2.5k · 21.60 dB</title></circle>
+<circle cx="251.3" cy="106.6" r="3" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5"><title>base · 5k · 24.21 dB</title></circle>
+<circle cx="458.7" cy="117.0" r="3" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5"><title>base · 7.5k · 24.01 dB</title></circle>
+<circle cx="666.0" cy="46.3" r="3" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5"><title>base · 10k · 25.39 dB</title></circle>
+<text x="660.0" y="38.3" text-anchor="end" fill="var(--s1)" font-weight="600">base 25.39</text>
+<polyline points="44.0,222.8 251.3,148.4 458.7,77.1 666.0,95.5" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44.0" cy="222.8" r="3" fill="var(--s2)" stroke="var(--surface)" stroke-width="1.5"><title>query（NaTex 式） · 2.5k · 21.94 dB</title></circle>
+<circle cx="251.3" cy="148.4" r="3" fill="var(--s2)" stroke="var(--surface)" stroke-width="1.5"><title>query（NaTex 式） · 5k · 23.40 dB</title></circle>
+<circle cx="458.7" cy="77.1" r="3" fill="var(--s2)" stroke="var(--surface)" stroke-width="1.5"><title>query（NaTex 式） · 7.5k · 24.79 dB</title></circle>
+<circle cx="666.0" cy="95.5" r="3" fill="var(--s2)" stroke="var(--surface)" stroke-width="1.5"><title>query（NaTex 式） · 10k · 24.43 dB</title></circle>
+<text x="660.0" y="87.5" text-anchor="end" fill="var(--s2)" font-weight="600">query（NaTex 式） 24.43</text>
+<polyline points="44.0,148.4 251.3,139.0 458.7,78.5 666.0,76.6" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44.0" cy="148.4" r="3" fill="var(--s3)" stroke="var(--surface)" stroke-width="1.5"><title>fuse · 2.5k · 23.40 dB</title></circle>
+<circle cx="251.3" cy="139.0" r="3" fill="var(--s3)" stroke="var(--surface)" stroke-width="1.5"><title>fuse · 5k · 23.58 dB</title></circle>
+<circle cx="458.7" cy="78.5" r="3" fill="var(--s3)" stroke="var(--surface)" stroke-width="1.5"><title>fuse · 7.5k · 24.76 dB</title></circle>
+<circle cx="666.0" cy="76.6" r="3" fill="var(--s3)" stroke="var(--surface)" stroke-width="1.5"><title>fuse · 10k · 24.80 dB</title></circle>
+<text x="660.0" y="68.6" text-anchor="end" fill="var(--s3)" font-weight="600">fuse 24.80</text>
+<polyline points="44.0,249.7 251.3,156.7 458.7,64.8 666.0,99.2" fill="none" stroke="var(--s4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44.0" cy="249.7" r="3" fill="var(--s4)" stroke="var(--surface)" stroke-width="1.5"><title>share（Lafite 式） · 2.5k · 21.41 dB</title></circle>
+<circle cx="251.3" cy="156.7" r="3" fill="var(--s4)" stroke="var(--surface)" stroke-width="1.5"><title>share（Lafite 式） · 5k · 23.23 dB</title></circle>
+<circle cx="458.7" cy="64.8" r="3" fill="var(--s4)" stroke="var(--surface)" stroke-width="1.5"><title>share（Lafite 式） · 7.5k · 25.03 dB</title></circle>
+<circle cx="666.0" cy="99.2" r="3" fill="var(--s4)" stroke="var(--surface)" stroke-width="1.5"><title>share（Lafite 式） · 10k · 24.36 dB</title></circle>
+<text x="660.0" y="91.2" text-anchor="end" fill="var(--s4)" font-weight="600">share（Lafite 式） 24.36</text>
+</svg><div class="legend"><span style="--c:var(--s1)">base</span><span style="--c:var(--s2)">query（NaTex 式）</span><span style="--c:var(--s3)">fuse</span><span style="--c:var(--s4)">share（Lafite 式）</span></div></figure></div>
+<p><strong>读法：</strong>没有一组超过 base。fuse 和 share 的解码器确实在用形状 token（去掉后掉 7–9 dB），但纹理 latent 里的几何成分没有减少（R² 与 base 相同或更高），KL 总量反而更大：形状信息是被重复记了一份，而不是从纹理 latent 里分出去。query 接法去掉形状 token 后反而略好，说明它基本没被用上。</p>
+<h3>2.1 形状 token 本身能预测纹理吗</h3>
+<p>把纹理 latent 换成均值、只保留形状 token 解码，看能还原多少：</p>
+<div class="tablewrap"><table><tr><th>组</th><th class=n>完整</th><th class=n>去掉形状 token</th><th class=n>只留形状 token（z=均值）</th><th class=n>z=均值且去掉形状</th></tr><tr><td><strong>query（NaTex 式）</strong></td><td class=n>24.93</td><td class=n>25.11</td><td class=n>—</td><td class=n>—</td></tr><tr><td><strong>fuse</strong></td><td class=n>25.43</td><td class=n>18.42</td><td class=n>14.96</td><td class=n>12.97</td></tr><tr><td><strong>share（Lafite 式）</strong></td><td class=n>25.14</td><td class=n>16.37</td><td class=n>15.02</td><td class=n>11.99</td></tr><tr><td>base：z=均值（无形状分支）</td><td class=n>25.57</td><td class=n></td><td class=n>14.78</td><td class=n></td></tr><tr><td>整块 mesh 涂成平均色</td><td class=n>15.17</td><td class=n></td><td class=n></td><td class=n></td></tr></table></div>
+<p>query 的形状 token 只进编码器，解码端看不到它，所以没有“只留形状 token”这一项。fuse 和 share 只留形状 token 时都只有约 15 dB，与"整块 mesh 涂成平均色"相当：模型没有从形状学到任何"什么形状配什么纹理"的先验。</p>
+<h2 id="s3">3. 交互式 3D：四组在展示案例上</h2>
+<p>每个案例一个查看器，视口共享相机：真值、base、query、fuse、share。全部用各组 1 万步的权重、在 1/16384 切分后推理，albedo 贴图烘焙到真值的 UV 布局上。注意：这些模型只在 ≤8192 面的 mesh 上训练过；10 个展示案例中只有 3 个在这个范围内（先展示），其余 7 个更大，结果偏差更大，但四组之间仍是同条件比较。</p>
+<div class="tablewrap"><table><tr><th>组</th><th class=n>10 案例平均</th><th class=n>其中 3 个 ≤8192 面案例</th></tr><tr><td><strong>base</strong></td><td class=n>22.33</td><td class=n>20.36</td></tr><tr><td><strong>query（NaTex 式）</strong></td><td class=n>21.75</td><td class=n>19.98</td></tr><tr><td><strong>fuse</strong></td><td class=n>22.36</td><td class=n>20.34</td></tr><tr><td><strong>share（Lafite 式）</strong></td><td class=n>21.95</td><td class=n>20.01</td></tr></table></div>
+<p>展示案例上四组肉眼几乎分不出差别：fuse 与 base 持平（10 案例平均 22.36 对 22.33 dB），query 和 share 略低，与验证集结论一致。</p>
+
+<div class="case" data-uid="e610ab728a124989882c209d764f046d" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>舞蹈面具</strong> <span class="mono">e610ab728a124989882c209d764f046d</span> <span class="meta">8,046 面 · held-out · 训练分布内（≤8192 面）</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base <strong>21.82</strong> · query 20.88 · fuse 21.75 · share 21.09 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/e610ab728a124989882c209d764f046d/thumb.jpg" alt="e610ab728a124989882c209d764f046d 缩略图" width="480" height="480"><canvas aria-label="e610ab728a124989882c209d764f046d 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-e610ab72" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-e610ab72"> 单视图</label><label><input type="checkbox" class="wire" id="wire-e610ab72"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-e610ab72" value="0" checked> GT</label><label><input type="radio" name="m-e610ab72" value="1"> base</label><label><input type="radio" name="m-e610ab72" value="2"> query</label><label><input type="radio" name="m-e610ab72" value="3"> fuse</label><label><input type="radio" name="m-e610ab72" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/e610ab728a124989882c209d764f046d/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/e610ab728a124989882c209d764f046d/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/e610ab728a124989882c209d764f046d/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/e610ab728a124989882c209d764f046d/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/e610ab728a124989882c209d764f046d/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/e610ab728a124989882c209d764f046d/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/e610ab728a124989882c209d764f046d/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/e610ab728a124989882c209d764f046d/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/e610ab728a124989882c209d764f046d/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/e610ab728a124989882c209d764f046d/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="1aac7b79651d4bad96e49c13d3a8975e" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Rippersnapper</strong> <span class="mono">1aac7b79651d4bad96e49c13d3a8975e</span> <span class="meta">5,746 面 · held-out · 训练分布内（≤8192 面）</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 19.41 · query 19.37 · fuse <strong>19.43</strong> · share 19.17 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/1aac7b79651d4bad96e49c13d3a8975e/thumb.jpg" alt="1aac7b79651d4bad96e49c13d3a8975e 缩略图" width="480" height="480"><canvas aria-label="1aac7b79651d4bad96e49c13d3a8975e 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-1aac7b79" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-1aac7b79"> 单视图</label><label><input type="checkbox" class="wire" id="wire-1aac7b79"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-1aac7b79" value="0" checked> GT</label><label><input type="radio" name="m-1aac7b79" value="1"> base</label><label><input type="radio" name="m-1aac7b79" value="2"> query</label><label><input type="radio" name="m-1aac7b79" value="3"> fuse</label><label><input type="radio" name="m-1aac7b79" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/1aac7b79651d4bad96e49c13d3a8975e/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/1aac7b79651d4bad96e49c13d3a8975e/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/1aac7b79651d4bad96e49c13d3a8975e/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="209865ec00284af5b34d3faa999e1baf" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Shadowsun</strong> <span class="mono">209865ec00284af5b34d3faa999e1baf</span> <span class="meta">7,434 面 · held-out · 训练分布内（≤8192 面）</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 19.85 · query 19.69 · fuse <strong>19.85</strong> · share 19.77 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/209865ec00284af5b34d3faa999e1baf/thumb.jpg" alt="209865ec00284af5b34d3faa999e1baf 缩略图" width="480" height="480"><canvas aria-label="209865ec00284af5b34d3faa999e1baf 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-209865ec" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-209865ec"> 单视图</label><label><input type="checkbox" class="wire" id="wire-209865ec"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-209865ec" value="0" checked> GT</label><label><input type="radio" name="m-209865ec" value="1"> base</label><label><input type="radio" name="m-209865ec" value="2"> query</label><label><input type="radio" name="m-209865ec" value="3"> fuse</label><label><input type="radio" name="m-209865ec" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/209865ec00284af5b34d3faa999e1baf/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/209865ec00284af5b34d3faa999e1baf/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/209865ec00284af5b34d3faa999e1baf/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<details class="more"><summary>展开其余 7 个案例（比训练 mesh 大）</summary>
+<div class="case" data-uid="522f50cae5cc4a6c9a7fbd5b4e36bbbf" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Spider-Man</strong> <span class="mono">522f50cae5cc4a6c9a7fbd5b4e36bbbf</span> <span class="meta">99,208 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base <strong>19.10</strong> · query 18.83 · fuse 18.72 · share 18.72 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/thumb.jpg" alt="522f50cae5cc4a6c9a7fbd5b4e36bbbf 缩略图" width="480" height="480"><canvas aria-label="522f50cae5cc4a6c9a7fbd5b4e36bbbf 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-522f50ca" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-522f50ca"> 单视图</label><label><input type="checkbox" class="wire" id="wire-522f50ca"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-522f50ca" value="0" checked> GT</label><label><input type="radio" name="m-522f50ca" value="1"> base</label><label><input type="radio" name="m-522f50ca" value="2"> query</label><label><input type="radio" name="m-522f50ca" value="3"> fuse</label><label><input type="radio" name="m-522f50ca" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/522f50cae5cc4a6c9a7fbd5b4e36bbbf/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="6746867266f04bf5aed3b4f0a6df278c" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Soldier</strong> <span class="mono">6746867266f04bf5aed3b4f0a6df278c</span> <span class="meta">31,263 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base <strong>26.27</strong> · query 25.36 · fuse 26.08 · share 25.63 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/6746867266f04bf5aed3b4f0a6df278c/thumb.jpg" alt="6746867266f04bf5aed3b4f0a6df278c 缩略图" width="480" height="480"><canvas aria-label="6746867266f04bf5aed3b4f0a6df278c 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-67468672" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-67468672"> 单视图</label><label><input type="checkbox" class="wire" id="wire-67468672"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-67468672" value="0" checked> GT</label><label><input type="radio" name="m-67468672" value="1"> base</label><label><input type="radio" name="m-67468672" value="2"> query</label><label><input type="radio" name="m-67468672" value="3"> fuse</label><label><input type="radio" name="m-67468672" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/6746867266f04bf5aed3b4f0a6df278c/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/6746867266f04bf5aed3b4f0a6df278c/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/6746867266f04bf5aed3b4f0a6df278c/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="994aec4131c243dfa4cd2598e79eabaa" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>救护车</strong> <span class="mono">994aec4131c243dfa4cd2598e79eabaa</span> <span class="meta">48,270 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 24.34 · query 23.96 · fuse <strong>24.38</strong> · share 23.87 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/994aec4131c243dfa4cd2598e79eabaa/thumb.jpg" alt="994aec4131c243dfa4cd2598e79eabaa 缩略图" width="480" height="480"><canvas aria-label="994aec4131c243dfa4cd2598e79eabaa 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-994aec41" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-994aec41"> 单视图</label><label><input type="checkbox" class="wire" id="wire-994aec41"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-994aec41" value="0" checked> GT</label><label><input type="radio" name="m-994aec41" value="1"> base</label><label><input type="radio" name="m-994aec41" value="2"> query</label><label><input type="radio" name="m-994aec41" value="3"> fuse</label><label><input type="radio" name="m-994aec41" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/994aec4131c243dfa4cd2598e79eabaa/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/994aec4131c243dfa4cd2598e79eabaa/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/994aec4131c243dfa4cd2598e79eabaa/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="ecbab41a56c24b7fa88203f415b56d5a" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Enternity Demon</strong> <span class="mono">ecbab41a56c24b7fa88203f415b56d5a</span> <span class="meta">50,026 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 24.99 · query 24.88 · fuse <strong>25.71</strong> · share 25.37 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/ecbab41a56c24b7fa88203f415b56d5a/thumb.jpg" alt="ecbab41a56c24b7fa88203f415b56d5a 缩略图" width="480" height="480"><canvas aria-label="ecbab41a56c24b7fa88203f415b56d5a 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-ecbab41a" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-ecbab41a"> 单视图</label><label><input type="checkbox" class="wire" id="wire-ecbab41a"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-ecbab41a" value="0" checked> GT</label><label><input type="radio" name="m-ecbab41a" value="1"> base</label><label><input type="radio" name="m-ecbab41a" value="2"> query</label><label><input type="radio" name="m-ecbab41a" value="3"> fuse</label><label><input type="radio" name="m-ecbab41a" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/ecbab41a56c24b7fa88203f415b56d5a/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/ecbab41a56c24b7fa88203f415b56d5a/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/ecbab41a56c24b7fa88203f415b56d5a/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="53bf4971eccb4d5dbe20db083919c44d" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Hello Neighbor</strong> <span class="mono">53bf4971eccb4d5dbe20db083919c44d</span> <span class="meta">23,610 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 20.31 · query 19.87 · fuse <strong>20.45</strong> · share 20.22 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/53bf4971eccb4d5dbe20db083919c44d/thumb.jpg" alt="53bf4971eccb4d5dbe20db083919c44d 缩略图" width="480" height="480"><canvas aria-label="53bf4971eccb4d5dbe20db083919c44d 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-53bf4971" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-53bf4971"> 单视图</label><label><input type="checkbox" class="wire" id="wire-53bf4971"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-53bf4971" value="0" checked> GT</label><label><input type="radio" name="m-53bf4971" value="1"> base</label><label><input type="radio" name="m-53bf4971" value="2"> query</label><label><input type="radio" name="m-53bf4971" value="3"> fuse</label><label><input type="radio" name="m-53bf4971" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/53bf4971eccb4d5dbe20db083919c44d/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/53bf4971eccb4d5dbe20db083919c44d/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/53bf4971eccb4d5dbe20db083919c44d/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="9a77cdf9dac043039d516fc3a764e8f5" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Dog</strong> <span class="mono">9a77cdf9dac043039d516fc3a764e8f5</span> <span class="meta">33,384 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 26.27 · query 24.01 · fuse <strong>26.28</strong> · share 25.18 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/9a77cdf9dac043039d516fc3a764e8f5/thumb.jpg" alt="9a77cdf9dac043039d516fc3a764e8f5 缩略图" width="480" height="480"><canvas aria-label="9a77cdf9dac043039d516fc3a764e8f5 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-9a77cdf9" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-9a77cdf9"> 单视图</label><label><input type="checkbox" class="wire" id="wire-9a77cdf9"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-9a77cdf9" value="0" checked> GT</label><label><input type="radio" name="m-9a77cdf9" value="1"> base</label><label><input type="radio" name="m-9a77cdf9" value="2"> query</label><label><input type="radio" name="m-9a77cdf9" value="3"> fuse</label><label><input type="radio" name="m-9a77cdf9" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/9a77cdf9dac043039d516fc3a764e8f5/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/9a77cdf9dac043039d516fc3a764e8f5/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/9a77cdf9dac043039d516fc3a764e8f5/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div>
+<div class="case" data-uid="60ef2e59ee2a492a9677c75b745cb9a1" data-names="gt_dil,recon_shape_base_alb,recon_shape_query_alb,recon_shape_fuse_alb,recon_shape_share_alb">
+<div class="casehead"><div><strong>Bee</strong> <span class="mono">60ef2e59ee2a492a9677c75b745cb9a1</span> <span class="meta">51,731 面 · held-out · 比训练 mesh 大</span></div>
+<div class="meta">4 视角渲染 albedo PSNR（加粗为最高）：base 20.96 · query 20.65 · fuse <strong>21.00</strong> · share 20.49 dB</div></div>
+<div class="canvaswrap"><img class="poster" src="cases/60ef2e59ee2a492a9677c75b745cb9a1/thumb.jpg" alt="60ef2e59ee2a492a9677c75b745cb9a1 缩略图" width="480" height="480"><canvas aria-label="60ef2e59ee2a492a9677c75b745cb9a1 3D 对比"></canvas><div class="loadmsg" hidden>加载中…</div></div>
+<div class="vlabels" style="grid-template-columns:repeat(5,1fr)"><span>GT 原始贴图</span><span>base</span><span>query（NaTex 式）</span><span>fuse</span><span>share（Lafite 式）</span></div>
+<div class="ctrl"><label><input type="checkbox" class="spin" id="spin-60ef2e59" checked> 自动旋转</label><label><input type="checkbox" class="single" id="single-60ef2e59"> 单视图</label><label><input type="checkbox" class="wire" id="wire-60ef2e59"> 显示网格</label>
+<span class="singlesel" hidden><label><input type="radio" name="m-60ef2e59" value="0" checked> GT</label><label><input type="radio" name="m-60ef2e59" value="1"> base</label><label><input type="radio" name="m-60ef2e59" value="2"> query</label><label><input type="radio" name="m-60ef2e59" value="3"> fuse</label><label><input type="radio" name="m-60ef2e59" value="4"> share</label></span>
+<button type="button" class="reset">重置视角</button></div>
+<div class="texpanel"><div class="texlbl"><span>烘焙贴图（GT 的 UV 布局）：真值 / base / query / fuse / share</span><button type="button" class="texzoom">放大</button></div>
+<div class="texpair" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:none"><figure><a href="cases/60ef2e59ee2a492a9677c75b745cb9a1/gt_dil_disp.jpg" target="_blank" rel="noopener"><img src="cases/60ef2e59ee2a492a9677c75b745cb9a1/gt_dil_disp.jpg" alt="真值" loading="lazy"></a><figcaption>真值</figcaption></figure>
+<figure><a href="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_base_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_base_alb_disp.jpg" alt="base" loading="lazy"></a><figcaption>base</figcaption></figure><figure><a href="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_query_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_query_alb_disp.jpg" alt="query（NaTex 式）" loading="lazy"></a><figcaption>query</figcaption></figure><figure><a href="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_fuse_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_fuse_alb_disp.jpg" alt="fuse" loading="lazy"></a><figcaption>fuse</figcaption></figure><figure><a href="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_share_alb_disp.jpg" target="_blank" rel="noopener"><img src="cases/60ef2e59ee2a492a9677c75b745cb9a1/recon_shape_share_alb_disp.jpg" alt="share（Lafite 式）" loading="lazy"></a><figcaption>share</figcaption></figure></div></div>
+</div></details>
+<h2 id="s4">4. 整体渲染并排</h2>
+<p>同一视角的整体渲染（albedo），每行一个案例，列依次为 真值 / base / query / fuse / share，左上角数字为该案例 4 视角平均渲染 PSNR。</p>
+<div class="sheet"><a href="shape/render_a.jpg" target="_blank" rel="noopener"><img src="shape/render_a.jpg" alt="整体渲染对比" loading="lazy"></a><a href="shape/render_b.jpg" target="_blank" rel="noopener"><img src="shape/render_b.jpg" alt="整体渲染对比" loading="lazy"></a></div>
+<h2 id="s5">5. 结论</h2>
+<p>（1）三种接法在重建上都没有收益：fuse −0.14 dB、share −0.43 dB、query −0.64 dB，32 个 mesh 中胜过 base 的只有 5–8 个。（2）原因不是形状分支没被用：fuse / share 的解码器强烈依赖形状 token，但纹理 latent 并没有因此卸下几何信息，KL 反而上升，形状信息成了冗余的第二份拷贝。（3）形状 token 自己预测不出纹理（只用它解码 ≈ 平均色），所以这条路也给不了 DiT 一个"按形状猜纹理"的先验。（4）代价是 +64.7M 参数（share 只 +1M）、每步慢约 35%、显存 +12–15 GB。按当前做法不值得放大到全量消融；后续若再试，需要一个迫使纹理 latent 丢掉几何信息的约束（例如对纹理 latent 与形状 token 做去相关或信息瓶颈），而不只是多给一路输入。</p>
+<footer>生成脚本 outputs/report/build_shape_page.py；训练 roundU_shape_{base,query,fuse,share}_le8192（scripts/slurm/roundQ_le8192.sbatch，tritex/models/vecset_full.py 的 shape_branch / shape_share）；诊断 scripts/shape_diag.py → outputs/shape_diag/；3D 烘焙 scripts/cases_vis_pbr.py → outputs/viewer/shape_cases/。数据：Objaverse 1.0 held-out。</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  if (!window.THREE) return;
+  const canWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (!canWebGL) return;
+  const NAMES0 = ['gt_dil', 'recon_shape_base_alb', 'recon_shape_query_alb', 'recon_shape_fuse_alb', 'recon_shape_share_alb'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function initCase(el) {
+    const uid = el.dataset.uid, NAMES = el.dataset.names ? el.dataset.names.split(',') : NAMES0, canvas = el.querySelector('canvas'), poster = el.querySelector('.poster'), msg = el.querySelector('.loadmsg');
+    msg.hidden = false;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.outputEncoding = THREE.sRGBEncoding; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setScissorTest(true);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50); const HOME = new THREE.Vector3(0.95, 0.55, 1.75); camera.position.copy(HOME);
+    const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = !reduced; controls.dampingFactor = 0.08; controls.target.set(0, 0, 0);
+    const spinBox = el.querySelector('.spin'); if (reduced) spinBox.checked = false;
+    controls.autoRotate = spinBox.checked; controls.autoRotateSpeed = 1.2; let resumeT = null;
+    controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeT); });
+    controls.addEventListener('end', () => { clearTimeout(resumeT); resumeT = setTimeout(() => { controls.autoRotate = spinBox.checked; }, 3000); });
+    spinBox.addEventListener('change', () => { controls.autoRotate = spinBox.checked; });
+    const tl = new THREE.TextureLoader(); const tex = NAMES.map(n => { const t = tl.load(`cases/${uid}/${n}.jpg`, () => render()); t.encoding = THREE.sRGBEncoding; t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; });
+    const unlit = tex.map(t => new THREE.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+    const wireMat = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x111111, transparent: true, opacity: 0.45, depthWrite: false }); const wires = [];
+    const wireBox = el.querySelector('.wire'); wireBox.addEventListener('change', () => { wires.forEach(w => { w.visible = wireBox.checked; }); needs = true; });
+    let mesh = null, single = false, which = 0, visible = true, needs = true;
+    new THREE.GLTFLoader().load(`cases/${uid}/geom.glb`, g => {
+      const ms = []; g.scene.traverse(o => { if (o.isMesh) ms.push(o); });   // collect first: adding children inside traverse() recurses into them
+      ms.forEach(o => { if (!mesh) mesh = o; o.material = unlit[0]; const w = new THREE.Mesh(o.geometry, wireMat); w.visible = wireBox.checked; wires.push(w); o.add(w); });
+      scene.add(g.scene); poster.hidden = true; msg.hidden = true; needs = true;
+    }, undefined, () => { msg.textContent = '模型加载失败，显示缩略图'; });
+    function size() {
+      const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+      if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+      return [w, h];
+    }
+    function render() {
+      const wh = size(); if (!wh || !mesh) return; const [w, h] = wh; const mats = unlit;
+      if (single) {
+        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); mesh.material = mats[which]; renderer.render(scene, camera);
+      } else {
+        const NP = NAMES.length, vw = Math.floor(w / NP); camera.aspect = vw / h; camera.updateProjectionMatrix();
+        for (let i = 0; i < NP; i++) { renderer.setViewport(i * vw, 0, vw, h); renderer.setScissor(i * vw, 0, vw, h); mesh.material = mats[i]; renderer.render(scene, camera); }
+      }
+    }
+    function loop() { if (!visible) return; controls.update(); render(); requestAnimationFrame(loop); }
+    controls.addEventListener('change', () => { needs = true; });
+    const sel = el.querySelector('.singlesel'); el.querySelector('.single').addEventListener('change', e => { single = e.target.checked; sel.hidden = !single; el.querySelector('.vlabels').style.visibility = single ? 'hidden' : 'visible'; });
+    sel.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', e => { which = +e.target.value; }));
+    el.querySelector('.reset').addEventListener('click', () => { camera.position.copy(HOME); controls.target.set(0, 0, 0); controls.update(); });
+    new ResizeObserver(() => { needs = true; }).observe(canvas);
+    const io = new IntersectionObserver(es => { es.forEach(x => { const was = visible; visible = x.isIntersecting; if (visible && !was) loop(); }); }, { rootMargin: '200px' });
+    io.observe(el); loop();
+  }
+  const pending = new IntersectionObserver(es => { es.forEach(x => { if (x.isIntersecting) { pending.unobserve(x.target); initCase(x.target); } }); }, { rootMargin: '600px' });
+  document.querySelectorAll('.case').forEach(el => pending.observe(el));
+})();
+document.querySelectorAll('.texzoom').forEach(b => b.addEventListener('click', () => { const g = b.closest('.texpanel').querySelector('.texpair'); const big = g.classList.toggle('big'); b.textContent = big ? '缩小' : '放大'; }));
+</script>
+
+<script>(function(){var L=[].slice.call(document.querySelectorAll('.sitenav .secrow a[href^="#"]'));if(!L.length)return;var H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+function upd(){var y=window.scrollY+120,k=-1;for(var i=0;i<H.length;i++){if(H[i]&&H[i].offsetTop<=y)k=i}L.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('load',upd);upd()})()</script></body></html>
